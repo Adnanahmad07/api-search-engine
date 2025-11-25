@@ -1,0 +1,300 @@
+/* ================================================
+   GLOBAL THEME VARIABLES
+================================================ */
+:root {
+  --bg: #f4f5f7;
+  --text: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --border: rgba(0, 0, 0, 0.15);
+  --accent: #2563eb;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --text: #e5e7eb;
+  --card-bg: rgba(15, 23, 42, 0.6);
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #38bdf8;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ================================================
+   LAYOUT
+================================================ */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.content-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ================================================
+   HEADER
+================================================ */
+
+.app-header {
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.app-header p {
+  margin: 0.4rem 0 0;
+  opacity: 0.7;
+}
+
+/* ================================================
+   THEME TOGGLE BUTTON
+================================================ */
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 20px;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(20px);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+}
+
+/* ================================================
+   SEARCH BAR
+================================================ */
+
+.search-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 1.5rem auto;
+}
+
+.search-form input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.search-form button {
+  padding: 0.9rem 1.6rem;
+  border-radius: 50px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+  box-shadow: var(--shadow);
+}
+
+.search-form button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* ================================================
+   RECENT SEARCHES
+================================================ */
+
+.history {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 1rem;
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.history-tag {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  background: var(--card-bg);
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+}
+
+.history-tag:hover {
+  transform: translateY(-2px);
+}
+
+/* ================================================
+   RESULT CARD (Premium)
+================================================ */
+
+.aqi-card {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(25px);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================
+   AQI DISPLAY
+================================================ */
+
+.aqi-main {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.aqi-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 999px;
+  border: 6px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.aqi-value {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.aqi-label {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.aqi-info h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.aqi-category {
+  margin: 0.3rem 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.aqi-sub {
+  margin: 0.2rem 0;
+  opacity: 0.8;
+}
+
+/* ================================================
+   POLLUTANTS SECTION
+================================================ */
+
+.pollutants-section h3 {
+  margin-top: 2rem;
+}
+
+.pollutants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pollutant-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.pollutant-card:hover {
+  transform: translateY(-3px);
+}
+
+.pollutant-name {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.pollutant-value {
+  margin-top: 0.3rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* ================================================
+   FOOTER
+================================================ */
+
+.app-footer {
+  text-align: center;
+  opacity: 0.6;
+  padding: 2rem 0;
+}
